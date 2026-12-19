@@ -1,5 +1,35 @@
 [
   {
+    "id": "manual-dune-part-three-2026-12-18",
+    "title": "Dune: Part Three",
+    "ratedAt": "2026-12-18",
+    "scores": {
+      "van": 6,
+      "charles": 7,
+      "jomi": 8,
+      "steve": 7
+    },
+    "guests": [],
+    "rawText": "DUNE: PART THREE\n\nVan 6\nCharles 7\nJomi 8\nSteve 7",
+    "archiveUrl": "https://www.youtube.com/watch?v=S3CphO_nupE&t=6103s",
+    "note": "Podcast source; rating segment begins at 1:41:43."
+  },
+  {
+    "id": "manual-avengers-doomsday-2026-12-18",
+    "title": "Avengers: Doomsday",
+    "ratedAt": "2026-12-18",
+    "scores": {
+      "van": 2,
+      "charles": 7,
+      "jomi": 7,
+      "steve": 5
+    },
+    "guests": [],
+    "rawText": "AVENGERS: DOOMSDAY\n\nVan 2\nCharles 7\nJomi 7\nSteve 5",
+    "archiveUrl": "https://www.youtube.com/watch?v=oMxXCpRsKfo&t=8245s",
+    "note": "Podcast source; rating segment begins at 2:17:25."
+  },
+  {
     "id": "manual-visionquest-season-1-2026-11-11",
     "title": "VisionQuest Season 1",
     "ratedAt": "2026-11-11",
