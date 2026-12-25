@@ -13,6 +13,10 @@
   }))
 
   $: ranked = [...boys].toSorted((a, b) => b.average - a.average)
+  /** Only the scores a host has actually given, for screen readers. */
+  const describe = (distribution: { score: number; count: number }[]) => `Score distribution. ${
+    distribution.filter(({ count }) => count > 0).map(({ score, count }) => `${score}: ${count}`).join(', ')}`
+
   const rankOf = (key: string) => ranked.findIndex((entry) => entry.host === key) + 1
 </script>
 
@@ -71,14 +75,26 @@
               <small>career avg</small>
             </p>
 
-            <span class="boy__dist" aria-hidden="true">
-              {#each host.distribution as count, score}
+            <div
+              class="boy__dist"
+              role="img"
+              aria-label={describe(host.distribution)}
+              style={`--bars:${host.distribution.length}`}
+            >
+              {#each host.distribution as { score, count }, index}
                 <span
+                  class="bar"
                   class:lit={count > 0}
-                  style={`--h:${host.peak ? (count / host.peak) * 100 : 0}%; --d:${700 + host.index * 90 + score * 26}ms`}
+                  class:below={score < 1}
+                  style={`--h:${host.peak ? (count / host.peak) * 100 : 0}%; --d:${700 + host.index * 90 + index * 26}ms`}
                 ></span>
               {/each}
-            </span>
+              {#each host.distribution as { score }, index}
+                {#if index === 0 || score === 1 || index === host.distribution.length - 1}
+                  <span class="tick" class:below={score < 1} style={`--col:${index + 1}`}>{score}</span>
+                {/if}
+              {/each}
+            </div>
             <dl class="boy__meta">
               <div><dt>Scores</dt><dd><Counter value={host.count} onView={false} delay={620 + host.index * 90} /></dd></div>
               <div><dt>11+</dt><dd><Counter value={host.perfect} onView={false} delay={680 + host.index * 90} /></dd></div>
@@ -423,13 +439,26 @@
 
   .boy__dist {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--bars), minmax(0, 1fr));
+    grid-template-rows: var(--dist-h) auto;
     align-items: end;
     gap: 2px;
-    height: clamp(1.7rem, 2.6vw, 2.2rem);
+    --dist-h: clamp(1.7rem, 2.6vw, 2.2rem);
   }
 
-  .boy__dist span {
+  /* only the ends of the scale and where it officially starts are labelled */
+  .tick {
+    grid-area: 2 / var(--col);
+    justify-self: center;
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--cream) 62%, transparent);
+  }
+
+  .bar {
     display: block;
     height: max(3px, var(--h));
     border-radius: 1px;
@@ -442,7 +471,12 @@
     animation-delay: var(--d);
   }
 
-  .boy__dist span.lit { background: var(--host-c); }
+  /* a single score still has to stand clear of the empty 3px stubs */
+  .bar.lit { height: max(6px, var(--h)); background: var(--host-c); }
+
+  /* off the bottom of the 1–12 scale */
+  .bar.lit.below { background: var(--red); }
+  .tick.below { color: #ff7a5c; }
 
   @keyframes rise {
     from { transform: scaleY(0); opacity: 0; }
@@ -555,7 +589,7 @@
     .boys { margin-top: 0.85rem; }
     .boy { gap: 0.18rem; padding: 0.5rem 0.55rem; }
     .boy__avg { padding-block: 0.2rem; font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
-    .boy__dist { height: 1.15rem; }
+    .boy__dist { --dist-h: 1.15rem; }
     .boy__meta div { padding: 0.16rem 0.18rem; }
     .boy__meta dt { font-size: 0.6rem; }
     .boy__meta dd { font-size: 0.9rem; }
@@ -606,7 +640,7 @@
     .boy__avg small { font-size: 0.58rem; letter-spacing: 0.1em; }
 
     /* everything stays on the card — it just gets tighter */
-    .boy__dist { height: 1.1rem; gap: 1px; }
+    .boy__dist { --dist-h: 1.1rem; gap: 1px; }
     .boy__meta { gap: 0.2rem; }
     .boy__meta div { padding: 0.1rem 0.15rem; }
     .boy__meta dt { font-size: 0.6rem; letter-spacing: 0.03em; line-height: 1.05; }

@@ -8,6 +8,7 @@
     {
       "id": "venom-the-last-dance-2024",
       "title": "Venom: The Last Dance",
+      "format": "film",
       "ratedAt": "2024-11-04",
       "scores": { "van": 6, "charles": 6, "jomi": 4, "steve": 5 },
       "guests": [],
@@ -18,6 +19,7 @@
     {
       "id": "dune-lynch-1984",
       "title": "Dune (Lynch, 1984)",
+      "format": "film",
       "ratedAt": "2024-02-29",
       "scores": { "van": 7, "charles": 4, "jomi": 7, "steve": 6 },
       "guests": [],
