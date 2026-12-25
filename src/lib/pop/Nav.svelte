@@ -1,17 +1,13 @@
 <script lang="ts">
-  import { page } from '$app/stores'
-
   let open = false
-
-  /* The ratings and the scale are on every page but this one. */
-  $: home = $page.url.pathname.startsWith('/head-to-head') ? '/' : ''
 </script>
 
 <header class="nav" class:open>
   <nav aria-label="Main">
-    <a href="{home}#ratings" on:click={() => (open = false)}>Ratings</a>
+    <a href="/#ratings" on:click={() => (open = false)}>Ratings</a>
+    <a href="/mulligans" on:click={() => (open = false)}>Mulligans</a>
     <a href="/head-to-head" on:click={() => (open = false)}>Head to Head</a>
-    <a href="{home}#scale" on:click={() => (open = false)}>The Scale</a>
+    <a href="/#scale" on:click={() => (open = false)}>The Scale</a>
   </nav>
 
   <button class="burger" type="button" aria-expanded={open} aria-label="Toggle menu" on:click={() => (open = !open)}>

@@ -148,7 +148,7 @@ export function extruded(
 
 /* Right-aligned so it sits opposite the rating title, skewed the same -4° as
    the masthead on the site. */
-const logotype = (font?: Font) => `<g transform="translate(1152 80) skewY(-4)"
+export const logotype = (font?: Font) => `<g transform="translate(1152 80) skewY(-4)"
     font-family="Anton, sans-serif" letter-spacing="1">
   ${extruded('THE', { y: 0, size: 34, fill: '#fff3d6', depth: 5, anchor: 'end', font })}
   ${extruded('MIDNIGHT', { y: 52, size: 64, fill: '#fff3d6', depth: 5, anchor: 'end', font })}

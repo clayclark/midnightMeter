@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte'
+  import { tick } from 'svelte'
   import { flip } from 'svelte/animate'
   import { fade, slide } from 'svelte/transition'
   import { cubicOut } from 'svelte/easing'
@@ -7,19 +7,18 @@
   import ShareRating from '$lib/components/ShareRating.svelte'
   import SearchIcon from '$lib/components/SearchIcon.svelte'
   import {
-    episodeSourceHref, formatDate, getAverage, getDelta, getFormat, getRank, getSpread,
-    HOSTS, MULLIGAN_BY_ID, mulliganSourceHref, ORIGINAL_RATINGS,
+    episodeSourceHref, formatDate, getAverage, getDelta, getRank, getSpread,
+    HOSTS, MULLIGAN_BY_ID, mulliganSourceHref, sharedRanks,
   } from '$lib/data'
   import { archiveModel, mulligansEnabled } from '$lib/mulligans'
   import { prefersReducedMotion, stuck } from '$lib/motion'
-  import type { FormatFilter, Rating, SortMode } from '$lib/types'
-
-  export let initialOpenId: string | null = null
+  import { ratingPath } from '$lib/share'
+  import type { ArchiveView, FormatFilter, Rating, SortMode } from '$lib/types'
 
   let query = ''
   let format: FormatFilter = 'all'
   let sort: SortMode = 'newest'
-  let openId: string | null = initialOpenId ?? ORIGINAL_RATINGS[0]?.id ?? null
+  let openId: string | null = null
   let searchInput: HTMLInputElement
 
   const sorts: { value: SortMode; label: string }[] = [
@@ -46,7 +45,7 @@
 
   $: normalizedQuery = normalizeSearch(query)
   $: results = $archiveModel.ratings
-    .filter((rating) => format === 'all' || getFormat(rating.title) === format)
+    .filter((rating) => format === 'all' || rating.format === format)
     .filter((rating) => !normalizedQuery || matchesSearch(rating.title, normalizedQuery))
     .toSorted((a, b) => {
       if (sort === 'highest') return getAverage(b) - getAverage(a)
@@ -55,6 +54,12 @@
       if (sort === 'oldest') return a.ratedAt.localeCompare(b.ratedAt)
       return b.ratedAt.localeCompare(a.ratedAt)
     })
+
+  /* Sorted by a score, the number beside a title reads as its rank, so ties
+     share it. Sorted by date it is only a position in the list. */
+  $: positions = sort === 'highest' || sort === 'lowest' ? sharedRanks(results.map(getAverage))
+    : sort === 'debated' ? sharedRanks(results.map(getSpread))
+    : results.map((_, index) => index + 1)
 
   let controlsEl: HTMLElement
 
@@ -68,6 +73,11 @@
    * shorter than the card will end up being.
    */
   async function toggle(rating: Rating, event: MouseEvent) {
+    /* The row is a real link to the rating page. A plain click expands it in
+       place; new-tab and copy-link gestures keep their normal meaning. */
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+
     const wasOpen = openId === rating.id
     openId = wasOpen ? null : rating.id
     if (wasOpen) return
@@ -89,6 +99,13 @@
       top: window.scrollY + summary.top - stickyBottom - 8,
       behavior: prefersReducedMotion() ? 'auto' : 'smooth',
     })
+  }
+
+  /** Links only answer to Enter; the row acts as a button, so Space works too. */
+  function pressRow(event: KeyboardEvent) {
+    if (event.key !== ' ') return
+    event.preventDefault()
+    ;(event.currentTarget as HTMLElement).click()
   }
 
   function onKeydown(event: KeyboardEvent) {
@@ -146,18 +163,21 @@
 
   const signed = (value: number) => `${value > 0 ? '+' : ''}${value.toFixed(1)}`
 
-  onMount(async () => {
-    if (!initialOpenId) return
+  /* Coming back from a rating page should land on the list you left: same
+     search, same order, same open row. The page saves this per history entry. */
+  export const capture = (): ArchiveView => ({ query, format, sort, openId, scrollY: window.scrollY })
+  export async function restore(view: ArchiveView) {
+    restoring = true
+    ;({ query, format, sort, openId } = view)
     await tick()
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const row = document.querySelector<HTMLElement>(`[data-rating-id="${initialOpenId}"]`)
-      if (!row) return
-      /* The row sits below the controls, so once we land they are stuck at
-         top: 0. Their current rect is still the in-flow position. */
-      const stickyHeight = controlsEl?.offsetHeight ?? 0
-      window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - stickyHeight - 8 })
-    }))
-  })
+    /* The router scrolled before these rows changed height, and the browser's
+       scroll anchoring then follows whichever row moved. */
+    window.scrollTo({ top: view.scrollY, behavior: 'instant' })
+    restoring = false
+  }
+
+  /** No reshuffle on the way back: the list should already be where you left it. */
+  let restoring = false
 </script>
 
 <svelte:window on:keydown={onKeydown} />
@@ -244,12 +264,19 @@
         class="row"
         class:open
         data-rating-id={rating.id}
-        animate:flip={{ duration: 380, easing: cubicOut }}
+        animate:flip={{ duration: restoring ? 0 : 380, easing: cubicOut }}
         in:fade={{ duration: 200 }}
         out:fade={{ duration: 120 }}
       >
-        <button class="row__summary" type="button" aria-expanded={open} on:click={(event) => toggle(rating, event)}>
-          <span class="rank">{String(index + 1).padStart(2, '0')}</span>
+        <a
+          class="row__summary"
+          href={ratingPath(rating)}
+          role="button"
+          aria-expanded={open}
+          on:click={(event) => toggle(rating, event)}
+          on:keydown={pressRow}
+        >
+          <span class="rank">{String(positions[index]).padStart(2, '0')}</span>
           <span class="name">
             <strong>{rating.title}</strong>
             {#if mulligan}<span class="mulligan-badge">Mulligan {$mulligansEnabled ? 'applied' : 'available'}</span>{/if}
@@ -277,10 +304,10 @@
           <span class="chev" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="m5 9 7 7 7-7" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" /></svg>
           </span>
-        </button>
+        </a>
 
         {#if open}
-          <div class="detail" transition:slide={{ duration: 320, easing: cubicOut }}>
+          <div class="detail" transition:slide={{ duration: restoring ? 0 : 320, easing: cubicOut }}>
             <ul class="meters">
               {#each cols as column, columnIndex}
                 <li class="meter-row" style={`--d:${columnIndex * 90}ms`}>
@@ -326,7 +353,7 @@
                 </div>
               {/if}
               <!-- `rating.note` stays in the data but is deliberately not shown -->
-
+              <div class="full-page"><a href={ratingPath(rating)}>Full rating page →</a></div>
             </dl>
 
             <ShareRating {rating} mulligan={$mulligansEnabled && !!mulligan} />
@@ -607,6 +634,7 @@
     width: 100%;
     padding: 0.7rem clamp(0.6rem, 1.4vw, 1.1rem);
     text-align: left;
+    text-decoration: none;
     color: inherit;
   }
 
@@ -737,6 +765,7 @@
 
   /* --- detail: one broadcast rail per scorer --- */
   .meters {
+    container: meters / inline-size;
     display: grid;
     gap: clamp(0.35rem, 0.9vw, 0.6rem);
     margin: 0 0.6rem 0.6rem;
@@ -833,6 +862,29 @@
     color: var(--yellow);
   }
 
+  .facts .full-page {
+    display: grid;
+    padding: 0;
+    border-color: var(--yellow);
+    background: var(--yellow);
+  }
+
+  .full-page a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: 0.9rem;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .facts .full-page:hover { background: var(--cream); }
+
   @keyframes tile-in {
     from { opacity: 0; transform: translate3d(0, 0.9rem, 0) scale(0.94); }
   }
@@ -904,18 +956,19 @@
 
     .row__summary {
       grid-template-columns: 2.4rem minmax(0, 1fr) 3.6rem 2.4rem;
-      row-gap: 0.55rem;
-      padding-block: 0.85rem;
+      row-gap: 0.4rem;
+      padding-block: 0.6rem;
     }
 
     .rail {
-      grid-column: 1 / -1;
+      grid-area: 2 / 1 / auto / -1;
       border-top: 2px solid rgb(255 255 255 / 0.1);
-      padding-top: 0.5rem;
+      padding-top: 0.4rem;
     }
 
     .avg { border: 0; }
-    .chev { align-self: center; }
+    /* beside the average; left to auto-place, it took a whole line to itself */
+    .chev { grid-area: 1 / 4; }
 
     .meters { margin-inline: 0.35rem; }
 
@@ -926,5 +979,21 @@
     }
 
     .meter-row__note { text-align: left; }
+  }
+
+  /* Matches the width where Meter moves its nameplate above the rail: the note
+     shares that line instead of adding one of its own. */
+  @container meters (max-width: 446px) {
+    .meter-row { position: relative; padding-block: 0.35rem; }
+
+    .meter-row__note {
+      position: absolute;
+      top: 0.35rem;
+      right: 0.6rem;
+      display: grid;
+      align-items: center;
+      height: 2rem;
+      text-align: right;
+    }
   }
 </style>

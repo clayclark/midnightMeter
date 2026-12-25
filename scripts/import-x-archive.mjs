@@ -6,6 +6,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ids = JSON.parse(await readFile(path.join(ROOT, 'data/archive-post-ids.json'), 'utf8'))
 const overrides = JSON.parse(await readFile(path.join(ROOT, 'data/archive-overrides.json'), 'utf8'))
 
+/* Posts never say whether a title is a film or a series, so that call is made
+   by hand once and carried forward from the current archive on every import. */
+const FORMATS = ['film', 'series']
+const current = JSON.parse(await readFile(path.join(ROOT, 'data/archive-ratings.json'), 'utf8'))
+const formatById = new Map(current.map((rating) => [rating.id, rating.format]))
+
 const CORE_HOSTS = ['van', 'charles', 'jomi', 'steve']
 const DISPLAY_NAMES = {
   van: 'Van',
@@ -80,6 +86,7 @@ function parsePost(id, html) {
   return {
     id,
     title: override.title ?? title,
+    format: override.format ?? formatById.get(id),
     ratedAt: pacificDateFromSnowflake(id),
     scores: { ...scores, ...(override.scores ?? {}) },
     guests,
@@ -104,6 +111,14 @@ const archive = [...imported, ...overrides.manualEntries].sort((a, b) => {
   const byDate = b.ratedAt.localeCompare(a.ratedAt)
   return byDate || b.id.localeCompare(a.id)
 })
+
+const unclassified = archive.filter((rating) => !FORMATS.includes(rating.format))
+if (unclassified.length > 0) {
+  throw new Error([
+    'Set "format" to "film" or "series" in data/archive-overrides.json for:',
+    ...unclassified.map((rating) => `  ${rating.id}  ${rating.title}`),
+  ].join('\n'))
+}
 
 await writeFile(
   path.join(ROOT, 'data/archive-ratings.json'),

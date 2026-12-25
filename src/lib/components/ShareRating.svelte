@@ -213,7 +213,7 @@
        widths a side-by-side preview is too small to read. */
     .share {
       /* stays side by side: a full-width 9:16 preview would be 600px tall */
-      grid-template-columns: 6rem minmax(0, 1fr);
+      grid-template-columns: 4.5rem minmax(0, 1fr);
       gap: 0.7rem;
       margin-inline: 0.35rem;
       padding: 0.6rem;
