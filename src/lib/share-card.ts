@@ -4,7 +4,7 @@ import type { Font } from 'opentype.js'
 
 export type AvatarData = Partial<Record<HostKey, string>>
 
-const COLORS: Record<HostKey, string> = {
+export const COLORS: Record<HostKey, string> = {
   van: '#22c7e8',
   charles: '#ff4da6',
   jomi: '#46b93f',
@@ -38,7 +38,7 @@ function textPath(font: Font, text: string, x: number, y: number, size: number):
 type TitleLayout = { lines: string[]; size: number }
 
 /** Wrap against the actual bundled display font, not a character-count guess. */
-function titleLayout(
+export function titleLayout(
   title: string,
   {
     font, sizes, maxWidth, maxLines,
@@ -79,7 +79,7 @@ function titleLayout(
   return { lines, size }
 }
 
-function displayText(
+export function displayText(
   text: string | number,
   {
     x, y, size, fill, anchor = 'start', stroke, strokeWidth, opacity,
@@ -114,7 +114,7 @@ const stopX = (stop: number) => railStart + ((stop - 1) / 11) * railWidth
  * `text-shadow` offsets, which has no SVG equivalent, so each word is drawn
  * once per layer from the deepest offset forward.
  */
-function extruded(
+export function extruded(
   text: string,
   {
     x = 0, y, size, fill, depth, under, anchor = 'start', font,

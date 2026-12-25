@@ -39,10 +39,12 @@
 <div class="pop">
   <Nav />
   <main>
-    <Hero />
-    <Ticker />
-    <Archive {initialOpenId} />
-    <Scale />
+    <slot>
+      <Hero />
+      <Ticker />
+      <Archive {initialOpenId} />
+      <Scale />
+    </slot>
   </main>
   <Footer />
   <TopButton />

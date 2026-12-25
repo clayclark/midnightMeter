@@ -5,8 +5,10 @@
   } from '$lib/share'
   import type { Rating } from '$lib/types'
 
-  export let rating: Rating
+  export let rating: Rating | null = null
   export let mulligan = false
+  /** A ready-made card, for sharing something other than a rating. */
+  export let card: { path: string; file: string; label: string } | null = null
 
   /* Sits at the foot of the open card, where sharing belongs — it is the last
      thing you do, not the first. What changed is the weight: the card art is
@@ -21,10 +23,12 @@
   const canAttachFile = (file: File) =>
     typeof navigator.share === 'function' && !!navigator.canShare?.({ files: [file] })
 
-  $: exactMulligan = mulligan && hasMulligan(rating)
+  $: exactMulligan = mulligan && !!rating && hasMulligan(rating)
   /* Portrait: this is the image people actually post. The landscape card
      still exists, but only as the og:image for link unfurls. */
-  $: cardPath = ratingStoryPath(rating, exactMulligan)
+  $: cardPath = card?.path ?? (rating ? ratingStoryPath(rating, exactMulligan) : '')
+  $: fileName = card?.file
+    ?? (rating ? `${ratingSlug(rating)}${exactMulligan ? '-mulligan' : ''}-story.png` : '')
 
   function flash(message: string): void {
     clearTimeout(noteTimer)
@@ -36,7 +40,7 @@
     const response = await fetch(cardPath)
     if (!response.ok) throw new Error(`Card request failed: ${response.status}`)
     const blob = await response.blob()
-    return new File([blob], `${ratingSlug(rating)}${exactMulligan ? '-mulligan' : ''}-story.png`, { type: 'image/png' })
+    return new File([blob], fileName, { type: 'image/png' })
   }
 
   function download(file: File): void {
@@ -90,7 +94,7 @@
   }
 </script>
 
-<aside class="share" aria-label="Share this rating">
+<aside class="share" aria-label={card?.label ?? 'Share this rating'}>
   <figure class="share__frame">
     <img class="share__card" src={cardPath} alt="" width="1080" height="1920" loading="lazy" decoding="async" />
   </figure>

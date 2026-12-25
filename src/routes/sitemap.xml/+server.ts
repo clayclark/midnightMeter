@@ -11,7 +11,7 @@ export const GET: RequestHandler = ({ url }) => {
     }
   })
   const newest = ratings.map((r) => r.lastmod).toSorted().at(-1)
-  const urls = [{ path: '/', lastmod: newest }, ...ratings]
+  const urls = [{ path: '/', lastmod: newest }, { path: '/head-to-head', lastmod: newest }, ...ratings]
   const body = urls
     .map(({ path, lastmod }) => `  <url><loc>${url.origin}${path}</loc><lastmod>${lastmod}</lastmod></url>`)
     .join('\n')
