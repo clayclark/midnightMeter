@@ -8,10 +8,10 @@ import type { Rating } from '$lib/types'
 import opentype, { type Font } from 'opentype.js'
 
 const require = createRequire(import.meta.url)
-const antonFont = require.resolve('@fontsource/anton/files/anton-latin-400-normal.woff')
-const barlowFont = require.resolve('@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff')
+export const antonFont = require.resolve('@fontsource/anton/files/anton-latin-400-normal.woff')
+export const barlowFont = require.resolve('@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff')
 
-const renderOptions = {
+export const renderOptions = {
   fitTo: { mode: 'original' as const },
   // Every visible glyph is converted to a vector path before Resvg sees it.
   // Keeping system fonts off makes local and serverless output byte-stable.
@@ -22,7 +22,7 @@ const renderOptions = {
 
 const fontPromises = new Map<string, Promise<Font>>()
 
-function loadFont(path: string): Promise<Font> {
+export function loadFont(path: string): Promise<Font> {
   let promise = fontPromises.get(path)
   if (!promise) {
     promise = readFile(path).then((bytes) => {
@@ -34,7 +34,7 @@ function loadFont(path: string): Promise<Font> {
   return promise
 }
 
-async function avatarData(): Promise<AvatarData> {
+export async function avatarData(): Promise<AvatarData> {
   const entries = await Promise.all(HOSTS.map(async (host) => {
     const bytes = await readFile(resolve('static', host.avatar.slice(1)))
     return [host.key, `data:image/jpeg;base64,${bytes.toString('base64')}`] as const

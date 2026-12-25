@@ -25,7 +25,18 @@ export const ORIGINAL_RATINGS = ([...archiveRatings, ...manualRatings] as Rating
 )
 
 export const MULLIGANS = mulliganData as Mulligan[]
-export const MULLIGAN_BY_ID = new Map(MULLIGANS.map((mulligan) => [mulligan.ratingId, mulligan]))
+
+/** One entry per title. A title revised twice (say, early in the year and again
+    in the year-end episode) keeps both revisions, credited to the later one. */
+export const MULLIGAN_BY_ID = new Map<string, Mulligan>()
+for (const mulligan of MULLIGANS.toSorted((a, b) => a.revisedAt.localeCompare(b.revisedAt))) {
+  const changes = { ...MULLIGAN_BY_ID.get(mulligan.ratingId)?.changes }
+  for (const { key } of HOSTS) {
+    const change = mulligan.changes[key]
+    if (change) changes[key] = { from: changes[key] ? changes[key].from : change.from, to: change.to }
+  }
+  MULLIGAN_BY_ID.set(mulligan.ratingId, { ...mulligan, changes })
+}
 
 const SERIES_TITLES = new Set([
   'AGATHA ALL ALONG', 'AHSOKA', 'ANDOR', 'BOOK OF BOBA FETT',

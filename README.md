@@ -17,6 +17,7 @@ The interface is inspired by the show's comic-book energy: bold condensed type, 
 - Searchable archive with Film and Series filters, multiple sort modes, and expandable rating details
 - Host profiles with career averages, generosity rankings, score distributions, and highest and lowest verdicts
 - **Midnight Mulligans** mode that applies the hosts' year-end rating revisions and recalculates rankings and statistics across the entire site
+- A shareable page for each year's Mulligans, with the biggest swings and the rankings before and after
 - Source episode links for tracing ratings back to the original conversation
 - Downloadable 1080 × 1920 rating cards rendered with bundled fonts for consistent sharing across browsers and deployment environments
 - Keyboard support, reduced-motion handling, responsive layouts, and mobile-specific interaction polish
@@ -26,6 +27,10 @@ The interface is inspired by the show's comic-book energy: bold condensed type, 
 The data layer combines a historical archive with manually verified podcast entries, then derives host statistics and rankings from whichever score set—original or Mulligans—is active. Search normalization handles punctuation and diacritics, while the share-card renderer uses Resvg and OpenType font paths to produce consistent PNGs without relying on browser screenshots.
 
 Built with SvelteKit, TypeScript, Vite, Resvg, and self-hosted typography. Deployed continuously from GitHub to Vercel.
+
+## Adding a year's Mulligans
+
+Add one entry per revised title to `data/mulligans.json`. `from` must match the score currently on file, or the build fails and names the entry. Label entries from the year-end episode exactly `<year> Midnight Mulligans`: that label moves `/mulligans/<year>` out of its waiting state. Give revisions made on any other episode a different label and they still count toward the year of `revisedAt`.
 
 ## Note
 
