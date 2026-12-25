@@ -440,7 +440,7 @@
     "sourceUrl": "https://youtu.be/tHazenM3sg4",
     "sourceLabel": "2025 Midnight Mulligans",
     "timestamp": "38:34",
-    "changes": { "van": { "from": 9, "to": 10 }, "steve": { "from": 8, "to": 9 } },
+    "changes": { "van": { "from": 9, "to": 10 }, "jomi": { "from": 9, "to": 10 }, "steve": { "from": 8, "to": 9 } },
     "note": null
   },
   {
@@ -485,7 +485,7 @@
     "sourceUrl": "https://youtu.be/tHazenM3sg4",
     "sourceLabel": "2025 Midnight Mulligans",
     "timestamp": "1:03:19",
-    "changes": { "van": { "from": 7, "to": 8 }, "jomi": { "from": 7, "to": 6 } },
+    "changes": { "charles": { "from": 7, "to": 6 }, "jomi": { "from": 7, "to": 8 } },
     "note": null
   },
   {
@@ -494,7 +494,7 @@
     "sourceUrl": "https://youtu.be/tHazenM3sg4",
     "sourceLabel": "2025 Midnight Mulligans",
     "timestamp": "1:05:37",
-    "changes": { "van": { "from": 9, "to": 11 }, "charles": { "from": 8, "to": 9 }, "steve": { "from": null, "to": 9 } },
+    "changes": { "charles": { "from": 8, "to": 9 }, "jomi": { "from": 10, "to": 11 }, "steve": { "from": null, "to": 9 } },
     "note": "Steve supplied his first score during the mulligans episode."
   },
   {
@@ -539,7 +539,7 @@
     "sourceUrl": "https://youtu.be/tHazenM3sg4",
     "sourceLabel": "2025 Midnight Mulligans",
     "timestamp": "1:25:36",
-    "changes": { "charles": { "from": 11, "to": 9 }, "jomi": { "from": 10, "to": 8 } },
+    "changes": { "charles": { "from": 11, "to": 9 }, "steve": { "from": 10, "to": 8 } },
     "note": null
   },
   {
@@ -575,7 +575,7 @@
     "sourceUrl": "https://youtu.be/tHazenM3sg4",
     "sourceLabel": "2025 Midnight Mulligans",
     "timestamp": "1:45:04",
-    "changes": { "van": { "from": 7, "to": 3 }, "steve": { "from": 7, "to": 6 } },
+    "changes": { "jomi": { "from": 7, "to": 3 }, "steve": { "from": 7, "to": 6 } },
     "note": null
   },
   {
