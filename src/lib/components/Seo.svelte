@@ -6,9 +6,23 @@
   /** Site-relative path to a 1200x630 PNG. */
   export let image: string
   export let imageAlt: string
+  /** Site-relative path to a square image, offered to Google for its small
+      search thumbnail. Link previews keep using `image`. */
+  export let thumbnail = '/midnight-meter-hosts-v1.png'
+  /** Extra schema.org items for this page. */
+  export let structuredData: Record<string, unknown>[] = []
 
   $: canonicalUrl = `${$page.url.origin}${$page.url.pathname}`
   $: imageUrl = new URL(image, $page.url).href
+  $: jsonLd = [
+    {
+      '@type': 'WebPage',
+      url: canonicalUrl,
+      name: title,
+      primaryImageOfPage: new URL(thumbnail, $page.url).href,
+    },
+    ...structuredData,
+  ].map((item) => JSON.stringify({ '@context': 'https://schema.org', ...item }).replaceAll('<', '\\u003c'))
 </script>
 
 <svelte:head>
@@ -30,4 +44,7 @@
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={imageUrl} />
   <meta name="twitter:image:alt" content={imageAlt} />
+  {#each jsonLd as item}
+    {@html `<script type="application/ld+json">${item}</${'script'}>`}
+  {/each}
 </svelte:head>

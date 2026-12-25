@@ -55,7 +55,7 @@
       <header class="heading">
         <h1 id="rating-title">{rating.title}</h1>
         <p class="meta">
-          <span>Rated <time datetime={rating.ratedAt}>{formatDate(rating.ratedAt)}</time></span>
+          <span>Rated by The Midnight Boys on <time datetime={rating.ratedAt}>{formatDate(rating.ratedAt)}</time></span>
           {#if episode}
             <a href={episode} target="_blank" rel="noreferrer">Listen to episode ↗</a>
           {/if}

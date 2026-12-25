@@ -4,7 +4,7 @@
   import { HOSTS, formatDate, getAverage } from '$lib/data'
   import RatingPage from '$lib/pop/RatingPage.svelte'
   import Shell from '$lib/pop/Shell.svelte'
-  import { hasMulligan, ratingCardPath, ratingForView, ratingPath } from '$lib/share'
+  import { hasMulligan, ratingCardPath, ratingForView, ratingPath, ratingThumbnailPath } from '$lib/share'
   import type { PageData } from './$types'
 
   export let data: PageData
@@ -22,14 +22,13 @@
   /* Breadcrumbs only. Review and AggregateRating would claim this site wrote or
      collected these reviews; it transcribes scores the hosts gave on a podcast,
      and some of them sit below the bottom of the scale. */
-  $: breadcrumbs = JSON.stringify({
-    '@context': 'https://schema.org',
+  $: breadcrumbs = {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Midnight Meter', item: `${$page.url.origin}/` },
       { '@type': 'ListItem', position: 2, name: rating.title, item: `${$page.url.origin}${ratingPath(rating)}` },
     ],
-  }).replaceAll('<', '\\u003c')
+  }
 </script>
 
 <Seo
@@ -37,11 +36,9 @@
   {description}
   image={ratingCardPath(rating, true)}
   imageAlt={`Midnight Meter rating card for ${rating.title}`}
+  thumbnail={ratingThumbnailPath(rating)}
+  structuredData={[breadcrumbs]}
 />
-
-<svelte:head>
-  {@html `<script type="application/ld+json">${breadcrumbs}</${'script'}>`}
-</svelte:head>
 
 <Shell>
   <!-- keyed so moving between related ratings starts each page fresh -->

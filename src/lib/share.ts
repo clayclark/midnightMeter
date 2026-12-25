@@ -30,6 +30,9 @@ export function ratingCardPath(rating: Rating, mulligan: boolean): string {
   return `${mulligan && hasMulligan(rating) ? `${base}/mulligan` : base}/card.png?v=9`
 }
 
+/** Square, for search results. Always the Mulligan scores, like the page itself. */
+export const ratingThumbnailPath = (rating: Rating): string => `${ratingPath(rating)}/thumbnail.png?v=1`
+
 /** Portrait 1080x1920 — what the share buttons hand over. */
 export function ratingStoryPath(rating: Rating, mulligan: boolean): string {
   const base = `/ratings/${ratingSlug(rating)}`
