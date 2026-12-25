@@ -1,8 +1,9 @@
 import archiveRatings from '../../data/archive-ratings.json'
+import episodeLinkData from '../../data/episode-links.json'
 import manualRatings from '../../data/manual-ratings.json'
 import mulliganData from '../../data/mulligans.json'
 import type {
-  ArchiveModel, ArchiveSummary, FormatFilter, HostKey, HostStats, Mulligan, Rating,
+  ArchiveModel, ArchiveSummary, EpisodeLink, FormatFilter, HostKey, HostStats, Mulligan, Rating,
 } from './types'
 
 export const HOSTS: ReadonlyArray<{
@@ -158,8 +159,22 @@ export function getDelta(host: HostKey, score: number, model: ArchiveModel = MUL
   return score - (model.careerAverage.get(host) ?? 0)
 }
 
+const EPISODE_LINKS = episodeLinkData as EpisodeLink[]
+const EPISODE_BY_RATING_ID = new Map(EPISODE_LINKS.map((link) => [link.ratingId, link]))
+
+/** YouTube and Spotify both start playback at `t` seconds. */
+function atTimestamp(url: string, timestamp: string | null): string {
+  if (!timestamp) return url
+  const seconds = timestamp.split(':').map(Number).reduce((total, part) => total * 60 + part, 0)
+  const href = new URL(url)
+  href.searchParams.set('t', String(seconds))
+  return href.href
+}
+
 /** Only expose podcast/video episode links in the UI, never X archive links. */
 export function episodeSourceHref(rating: Rating): string | null {
+  const episode = EPISODE_BY_RATING_ID.get(rating.id)
+  if (episode) return atTimestamp(episode.url, episode.timestamp)
   if (!rating.archiveUrl) return null
 
   try {
