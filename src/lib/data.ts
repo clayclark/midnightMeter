@@ -1,8 +1,9 @@
 import archiveRatings from '../../data/archive-ratings.json'
+import episodeLinkData from '../../data/episode-links.json'
 import manualRatings from '../../data/manual-ratings.json'
 import mulliganData from '../../data/mulligans.json'
 import type {
-  ArchiveModel, ArchiveSummary, HostKey, HostStats, Mulligan, Rating,
+  ArchiveModel, ArchiveSummary, EpisodeLink, HostKey, HostStats, Mulligan, Rating,
 } from './types'
 
 export const HOSTS: ReadonlyArray<{
@@ -25,7 +26,18 @@ export const ORIGINAL_RATINGS = ([...archiveRatings, ...manualRatings] as Rating
 )
 
 export const MULLIGANS = mulliganData as Mulligan[]
-export const MULLIGAN_BY_ID = new Map(MULLIGANS.map((mulligan) => [mulligan.ratingId, mulligan]))
+
+/** One entry per title. A title revised twice (say, early in the year and again
+    in the year-end episode) keeps both revisions, credited to the later one. */
+export const MULLIGAN_BY_ID = new Map<string, Mulligan>()
+for (const mulligan of MULLIGANS.toSorted((a, b) => a.revisedAt.localeCompare(b.revisedAt))) {
+  const changes = { ...MULLIGAN_BY_ID.get(mulligan.ratingId)?.changes }
+  for (const { key } of HOSTS) {
+    const change = mulligan.changes[key]
+    if (change) changes[key] = { from: changes[key] ? changes[key].from : change.from, to: change.to }
+  }
+  MULLIGAN_BY_ID.set(mulligan.ratingId, { ...mulligan, changes })
+}
 
 export function getScores(rating: Rating): number[] {
   return HOSTS.flatMap(({ key }) => {
@@ -142,8 +154,22 @@ export function getDelta(host: HostKey, score: number, model: ArchiveModel = MUL
   return score - (model.careerAverage.get(host) ?? 0)
 }
 
+const EPISODE_LINKS = episodeLinkData as EpisodeLink[]
+const EPISODE_BY_RATING_ID = new Map(EPISODE_LINKS.map((link) => [link.ratingId, link]))
+
+/** YouTube and Spotify both start playback at `t` seconds. */
+function atTimestamp(url: string, timestamp: string | null): string {
+  if (!timestamp) return url
+  const seconds = timestamp.split(':').map(Number).reduce((total, part) => total * 60 + part, 0)
+  const href = new URL(url)
+  href.searchParams.set('t', String(seconds))
+  return href.href
+}
+
 /** Only expose podcast/video episode links in the UI, never X archive links. */
 export function episodeSourceHref(rating: Rating): string | null {
+  const episode = EPISODE_BY_RATING_ID.get(rating.id)
+  if (episode) return atTimestamp(episode.url, episode.timestamp)
   if (!rating.archiveUrl) return null
 
   try {

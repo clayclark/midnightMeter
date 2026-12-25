@@ -1,6 +1,16 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte'
+  import type Archive from '$lib/pop/Archive.svelte'
   import Site from '$lib/pop/Site.svelte'
+  import type { ArchiveView } from '$lib/types'
+  import type { Snapshot } from './$types'
+
+  let archive: Archive | undefined
+
+  export const snapshot: Snapshot<ArchiveView | undefined> = {
+    capture: () => archive?.capture(),
+    restore: (view) => { if (view) archive?.restore(view) },
+  }
 </script>
 
 <!-- Versioned image filename: X, Messages, Slack, and Discord cache image
@@ -12,4 +22,4 @@
   imageAlt="The Midnight Meter with Van, Charles, Jomi, and Steve"
 />
 
-<Site />
+<Site bind:archive />

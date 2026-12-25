@@ -17,6 +17,7 @@ const ratingBySlug = new Map(ORIGINAL_RATINGS.map((rating) => [slugify(rating.ti
 const adjustedById = new Map(MULLIGAN_MODEL.ratings.map((rating) => [rating.id, rating]))
 
 export const ratingSlug = (rating: Rating): string => slugify(rating.title)
+export const ratingPath = (rating: Rating): string => `/ratings/${ratingSlug(rating)}`
 export const getRatingBySlug = (slug: string): Rating | null => ratingBySlug.get(slug) ?? null
 export const hasMulligan = (rating: Rating): boolean => MULLIGAN_BY_ID.has(rating.id)
 
@@ -26,11 +27,11 @@ export function ratingForView(rating: Rating, mulligan: boolean): Rating {
 
 export function ratingCardPath(rating: Rating, mulligan: boolean): string {
   const base = `/ratings/${ratingSlug(rating)}`
-  return `${mulligan && hasMulligan(rating) ? `${base}/mulligan` : base}/card.png?v=8`
+  return `${mulligan && hasMulligan(rating) ? `${base}/mulligan` : base}/card.png?v=9`
 }
 
 /** Portrait 1080x1920 — what the share buttons hand over. */
 export function ratingStoryPath(rating: Rating, mulligan: boolean): string {
   const base = `/ratings/${ratingSlug(rating)}`
-  return `${mulligan && hasMulligan(rating) ? `${base}/mulligan` : base}/story.png?v=5`
+  return `${mulligan && hasMulligan(rating) ? `${base}/mulligan` : base}/story.png?v=6`
 }

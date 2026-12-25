@@ -252,13 +252,13 @@
     "scores": {
       "van": 9,
       "charles": 8,
-      "jomi": 9,
+      "jomi": 10,
       "steve": 8
     },
     "guests": [],
-    "rawText": "THE BOYS SERIES FINALE\n\nVan 9\nCharles 8\nJomi 9\nSteve 8",
+    "rawText": "THE BOYS SERIES FINALE\n\nVan 9\nCharles 8\nJomi 10\nSteve 8",
     "archiveUrl": null,
-    "note": "Podcast source; the scoring segment begins at 1:24:10. This score is for the series finale episode."
+    "note": "Podcast source; the scoring segment begins at 1:24:10. This score is for the series finale episode. Jomi moved from 9 to 10 later in the segment."
   },
   {
     "id": "manual-the-boys-final-season-2026-05-21",
@@ -284,11 +284,11 @@
     "scores": {
       "van": 11,
       "charles": 8,
-      "jomi": 10,
+      "jomi": 11,
       "steve": 10
     },
     "guests": [],
-    "rawText": "THE BOYS ENTIRE SERIES\n\nVan 11\nCharles 8\nJomi 10\nSteve 10",
+    "rawText": "THE BOYS ENTIRE SERIES\n\nVan 11\nCharles 8\nJomi 11\nSteve 10",
     "archiveUrl": null,
     "note": "Podcast source; the three-part scoring segment begins at 1:24:10. This score is for the complete series."
   },

@@ -4,7 +4,7 @@ import type { Font } from 'opentype.js'
 
 export type AvatarData = Partial<Record<HostKey, string>>
 
-const COLORS: Record<HostKey, string> = {
+export const COLORS: Record<HostKey, string> = {
   van: '#22c7e8',
   charles: '#ff4da6',
   jomi: '#46b93f',
@@ -22,10 +22,23 @@ const xml = (value: string | number) => String(value)
   .replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;')
 
+/** Text as SVG path data. opentype.js writes NaN for a coordinate a hair over a
+    whole number (its rounding can't read 1e-7), and the renderer then drops the
+    rest of the line, so the points are rounded before it sees them. */
+function textPath(font: Font, text: string, x: number, y: number, size: number): string {
+  const path = font.getPath(text, x, y, size)
+  for (const command of path.commands as unknown as Record<string, unknown>[]) {
+    for (const [key, value] of Object.entries(command)) {
+      if (typeof value === 'number') command[key] = Math.round(value * 10) / 10
+    }
+  }
+  return path.toPathData(1)
+}
+
 type TitleLayout = { lines: string[]; size: number }
 
 /** Wrap against the actual bundled display font, not a character-count guess. */
-function titleLayout(
+export function titleLayout(
   title: string,
   {
     font, sizes, maxWidth, maxLines,
@@ -66,7 +79,7 @@ function titleLayout(
   return { lines, size }
 }
 
-function displayText(
+export function displayText(
   text: string | number,
   {
     x, y, size, fill, anchor = 'start', stroke, strokeWidth, opacity,
@@ -89,7 +102,7 @@ function displayText(
 
   const width = font.getAdvanceWidth(value, size)
   const startX = x - (anchor === 'end' ? width : anchor === 'middle' ? width / 2 : 0)
-  return `<path d="${font.getPath(value, startX, y, size).toPathData(1)}" fill="${fill}"${opacity === undefined ? '' : ` opacity="${opacity}"`}${stroke ? ` stroke="${stroke}" stroke-width="${strokeWidth ?? 0}" paint-order="stroke" stroke-linejoin="round"` : ''}/>`
+  return `<path d="${textPath(font, value, startX, y, size)}" fill="${fill}"${opacity === undefined ? '' : ` opacity="${opacity}"`}${stroke ? ` stroke="${stroke}" stroke-width="${strokeWidth ?? 0}" paint-order="stroke" stroke-linejoin="round"` : ''}/>`
 }
 
 const railStart = 355
@@ -123,7 +136,7 @@ function extruded(
     : x
 
   const layer = (layerX: number, layerY: number, color: string) => font
-    ? `<path d="${font.getPath(text, layerX, layerY, size).toPathData(1)}" fill="${color}"/>`
+    ? `<path d="${textPath(font, text, layerX, layerY, size)}" fill="${color}"/>`
     : `<text y="${layerY}" x="${layerX}" text-anchor="${anchor}" font-size="${size}" fill="${color}">${text}</text>`
 
   for (let step = deepest; step >= 1; step -= 1) {
@@ -135,7 +148,7 @@ function extruded(
 
 /* Right-aligned so it sits opposite the rating title, skewed the same -4° as
    the masthead on the site. */
-const logotype = (font?: Font) => `<g transform="translate(1152 80) skewY(-4)"
+export const logotype = (font?: Font) => `<g transform="translate(1152 80) skewY(-4)"
     font-family="Anton, sans-serif" letter-spacing="1">
   ${extruded('THE', { y: 0, size: 34, fill: '#fff3d6', depth: 5, anchor: 'end', font })}
   ${extruded('MIDNIGHT', { y: 52, size: 64, fill: '#fff3d6', depth: 5, anchor: 'end', font })}
