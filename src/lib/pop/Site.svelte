@@ -14,10 +14,12 @@
 <Shell>
   <Nav />
   <main>
-    <Hero />
-    <Ticker />
-    <Archive bind:this={archive} />
-    <Scale />
+    <slot>
+      <Hero />
+      <Ticker />
+      <Archive bind:this={archive} />
+      <Scale />
+    </slot>
   </main>
   <Footer />
   <TopButton />

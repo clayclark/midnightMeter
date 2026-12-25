@@ -50,6 +50,16 @@ export async function renderRatingCard(rating: Rating, mulligan: boolean): Promi
   return new Resvg(svg, renderOptions).render().asPng()
 }
 
+/** Any other card: same fonts, avatars and renderer, drawn by the caller. */
+export async function renderCard(
+  draw: (assets: { avatars: AvatarData; font: Font; utilityFont: Font }) => string,
+): Promise<Uint8Array> {
+  const [avatars, font, utilityFont] = await Promise.all([
+    avatarData(), loadFont(antonFont), loadFont(barlowFont),
+  ])
+  return new Resvg(draw({ avatars, font, utilityFont }), renderOptions).render().asPng()
+}
+
 /** Portrait 1080x1920 for stories. Same data, different composition. */
 export async function renderStoryCard(rating: Rating, mulligan: boolean): Promise<Uint8Array> {
   const [avatars, font, utilityFont] = await Promise.all([
@@ -57,4 +67,12 @@ export async function renderStoryCard(rating: Rating, mulligan: boolean): Promis
   ])
   const svg = storyCardSvg(rating, { mulligan, avatars, font, utilityFont })
   return new Resvg(svg, renderOptions).render().asPng()
+}
+
+export function pngResponse(png: Uint8Array): Response {
+  const body = new ArrayBuffer(png.byteLength)
+  new Uint8Array(body).set(png)
+  return new Response(body, {
+    headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=31536000, immutable' },
+  })
 }

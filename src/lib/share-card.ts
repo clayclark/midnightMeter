@@ -114,7 +114,7 @@ const stopX = (stop: number) => railStart + ((stop - 1) / 11) * railWidth
  * `text-shadow` offsets, which has no SVG equivalent, so each word is drawn
  * once per layer from the deepest offset forward.
  */
-function extruded(
+export function extruded(
   text: string,
   {
     x = 0, y, size, fill, depth, under, anchor = 'start', font,
