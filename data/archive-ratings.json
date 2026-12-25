@@ -2,6 +2,7 @@
   {
     "id": "2034985124425572471",
     "title": "PROJECT HAIL MARY",
+    "format": "film",
     "ratedAt": "2026-03-20",
     "scores": {
       "van": 11,
@@ -17,6 +18,7 @@
   {
     "id": "2026331944724644015",
     "title": "A KNIGHT OF THE SEVEN KINGDOMS (Season 1)",
+    "format": "series",
     "ratedAt": "2026-02-24",
     "scores": {
       "van": 11,
@@ -32,6 +34,7 @@
   {
     "id": "2018876201012723826",
     "title": "WONDER MAN",
+    "format": "series",
     "ratedAt": "2026-02-03",
     "scores": {
       "van": 9,
@@ -47,6 +50,7 @@
   {
     "id": "2002421347625152605",
     "title": "AVATAR: FIRE AND ASH",
+    "format": "film",
     "ratedAt": "2025-12-20",
     "scores": {
       "van": 9,
@@ -62,6 +66,7 @@
   {
     "id": "1992654972018970898",
     "title": "WICKED: FOR GOOD",
+    "format": "film",
     "ratedAt": "2025-11-23",
     "scores": {
       "van": 7,
@@ -77,6 +82,7 @@
   {
     "id": "1991207057035522064",
     "title": "THE RUNNING MAN (2025)",
+    "format": "film",
     "ratedAt": "2025-11-19",
     "scores": {
       "van": 5,
@@ -92,6 +98,7 @@
   {
     "id": "1988740319828144385",
     "title": "PREDATOR: BADLANDS",
+    "format": "film",
     "ratedAt": "2025-11-12",
     "scores": {
       "van": 9,
@@ -107,6 +114,7 @@
   {
     "id": "1981122301442891824",
     "title": "GEN V (Season 2)",
+    "format": "series",
     "ratedAt": "2025-10-22",
     "scores": {
       "van": 8,
@@ -122,6 +130,7 @@
   {
     "id": "1978936966314958932",
     "title": "PEACEMAKER (Season 2)",
+    "format": "series",
     "ratedAt": "2025-10-16",
     "scores": {
       "van": 7,
@@ -137,6 +146,7 @@
   {
     "id": "1973895335375413498",
     "title": "ONE BATTLE AFTER ANOTHER",
+    "format": "film",
     "ratedAt": "2025-10-02",
     "scores": {
       "van": 9,
@@ -152,6 +162,7 @@
   {
     "id": "1973750727001698333",
     "title": "DEMON SLAYER: INFINITY CASTLE",
+    "format": "film",
     "ratedAt": "2025-10-02",
     "scores": {
       "van": 11,
@@ -167,6 +178,7 @@
   {
     "id": "1971222664237957613",
     "title": "ALIEN: EARTH (Season 1)",
+    "format": "series",
     "ratedAt": "2025-09-25",
     "scores": {
       "van": 8,
@@ -182,6 +194,7 @@
   {
     "id": "1948738266221383908",
     "title": "THE FANTASTIC FOUR: FIRST STEPS",
+    "format": "film",
     "ratedAt": "2025-07-25",
     "scores": {
       "van": 8,
@@ -197,6 +210,7 @@
   {
     "id": "1943694852195041733",
     "title": "SUPERMAN (2025)",
+    "format": "film",
     "ratedAt": "2025-07-11",
     "scores": {
       "van": 9,
@@ -212,6 +226,7 @@
   {
     "id": "1942304177268617637",
     "title": "F1: THE MOVIE",
+    "format": "film",
     "ratedAt": "2025-07-07",
     "scores": {
       "van": 9,
@@ -227,6 +242,7 @@
   {
     "id": "1942303005161971868",
     "title": "JURASSIC WORLD: REBIRTH",
+    "format": "film",
     "ratedAt": "2025-07-07",
     "scores": {
       "van": 7,
@@ -242,6 +258,7 @@
   {
     "id": "1940797503001317703",
     "title": "IRONHEART (Season 1)",
+    "format": "series",
     "ratedAt": "2025-07-03",
     "scores": {
       "van": 6,
@@ -257,6 +274,7 @@
   {
     "id": "1937594729748685223",
     "title": "BALLERINA",
+    "format": "film",
     "ratedAt": "2025-06-24",
     "scores": {
       "van": 8,
@@ -272,6 +290,7 @@
   {
     "id": "1928102154629206465",
     "title": "MISSION: IMPOSSIBLE - THE FINAL RECKONING",
+    "format": "film",
     "ratedAt": "2025-05-29",
     "scores": {
       "van": 8,
@@ -287,6 +306,7 @@
   {
     "id": "1927490593141452953",
     "title": "THE LAST OF US (S2)",
+    "format": "series",
     "ratedAt": "2025-05-27",
     "scores": {
       "van": 7,
@@ -302,6 +322,7 @@
   {
     "id": "1922996456002081208",
     "title": "ANDOR (S2)",
+    "format": "series",
     "ratedAt": "2025-05-15",
     "scores": {
       "van": 12,
@@ -317,6 +338,7 @@
   {
     "id": "1919412609406677456",
     "title": "THUNDERBOLTS*",
+    "format": "film",
     "ratedAt": "2025-05-05",
     "scores": {
       "van": 9,
@@ -332,6 +354,7 @@
   {
     "id": "1914397248252764408",
     "title": "SINNERS",
+    "format": "film",
     "ratedAt": "2025-04-21",
     "scores": {
       "van": 12,
@@ -347,6 +370,7 @@
   {
     "id": "1913231493851144524",
     "title": "DAREDEVIL: BORN AGAIN (S1)",
+    "format": "series",
     "ratedAt": "2025-04-18",
     "scores": {
       "van": 7,
@@ -362,6 +386,7 @@
   {
     "id": "1891508301591920732",
     "title": "CAPTAIN AMERICA: BRAVE NEW WORLD",
+    "format": "film",
     "ratedAt": "2025-02-17",
     "scores": {
       "van": 5,
@@ -377,6 +402,7 @@
   {
     "id": "1882463194054320343",
     "title": "WICKED",
+    "format": "film",
     "ratedAt": "2025-01-23",
     "scores": {
       "van": 11,
@@ -392,6 +418,7 @@
   {
     "id": "1879903309357830568",
     "title": "SKELETON CREW (S1)",
+    "format": "series",
     "ratedAt": "2025-01-16",
     "scores": {
       "van": 7,
@@ -407,6 +434,7 @@
   {
     "id": "1872638592612446235",
     "title": "KRAVEN: THE HUNTER",
+    "format": "film",
     "ratedAt": "2024-12-27",
     "scores": {
       "van": 5,
@@ -422,6 +450,7 @@
   {
     "id": "1863696925892968776",
     "title": "GLADIATOR II",
+    "format": "film",
     "ratedAt": "2024-12-02",
     "scores": {
       "van": 6,
@@ -437,6 +466,7 @@
   {
     "id": "1856131782485082252",
     "title": "THE PENGUIN",
+    "format": "series",
     "ratedAt": "2024-11-11",
     "scores": {
       "van": 10,
@@ -457,6 +487,7 @@
   {
     "id": "1853840503231705109",
     "title": "AGATHA ALL ALONG",
+    "format": "series",
     "ratedAt": "2024-11-05",
     "scores": {
       "van": 9,
@@ -472,6 +503,7 @@
   {
     "id": "venom-the-last-dance-2024",
     "title": "Venom: The Last Dance",
+    "format": "film",
     "ratedAt": "2024-11-04",
     "scores": {
       "van": 6,
@@ -487,6 +519,7 @@
   {
     "id": "1843405737990766952",
     "title": "JOKER: FOLIE À DEUX",
+    "format": "film",
     "ratedAt": "2024-10-07",
     "scores": {
       "van": 4,
@@ -502,6 +535,7 @@
   {
     "id": "1843405059075518719",
     "title": "JOKER (2019)",
+    "format": "film",
     "ratedAt": "2024-10-07",
     "scores": {
       "van": 7,
@@ -517,6 +551,7 @@
   {
     "id": "1820840015577883081",
     "title": "HOUSE OF THE DRAGON (S2)",
+    "format": "series",
     "ratedAt": "2024-08-06",
     "scores": {
       "van": 10,
@@ -532,6 +567,7 @@
   {
     "id": "1816860761429250140",
     "title": "DEADPOOL & WOLVERINE",
+    "format": "film",
     "ratedAt": "2024-07-26",
     "scores": {
       "van": 8,
@@ -552,6 +588,7 @@
   {
     "id": "1813917883656974783",
     "title": "THE BOYS (Season 4)",
+    "format": "series",
     "ratedAt": "2024-07-18",
     "scores": {
       "van": 8,
@@ -567,6 +604,7 @@
   {
     "id": "1813579794736623660",
     "title": "THE ACOLYTE",
+    "format": "series",
     "ratedAt": "2024-07-17",
     "scores": {
       "van": 6,
@@ -582,6 +620,7 @@
   {
     "id": "1794135075421819195",
     "title": "FURIOSA: A MAD MAX SAGA",
+    "format": "film",
     "ratedAt": "2024-05-24",
     "scores": {
       "van": 7,
@@ -597,6 +636,7 @@
   {
     "id": "1790072823303553345",
     "title": "KINGDOM OF THE PLANET OF THE APES (2024)",
+    "format": "film",
     "ratedAt": "2024-05-13",
     "scores": {
       "van": 8,
@@ -612,6 +652,7 @@
   {
     "id": "1783502297118429426",
     "title": "SHOGUN (2024)",
+    "format": "series",
     "ratedAt": "2024-04-25",
     "scores": {
       "van": 12,
@@ -627,6 +668,7 @@
   {
     "id": "1777387781653717111",
     "title": "MONKEY MAN",
+    "format": "film",
     "ratedAt": "2024-04-08",
     "scores": {
       "van": 8,
@@ -642,6 +684,7 @@
   {
     "id": "1774574018529493152",
     "title": "GODZILLA X KONG: THE NEW EMPIRE",
+    "format": "film",
     "ratedAt": "2024-03-31",
     "scores": {
       "van": 6,
@@ -657,6 +700,7 @@
   {
     "id": "1764660598174781606",
     "title": "DUNE: PART 2",
+    "format": "film",
     "ratedAt": "2024-03-04",
     "scores": {
       "van": 12,
@@ -672,6 +716,7 @@
   {
     "id": "1763612622346235919",
     "title": "Dune: Part One (Villeneuve, 2021)",
+    "format": "film",
     "ratedAt": "2024-03-01",
     "scores": {
       "van": 10,
@@ -687,6 +732,7 @@
   {
     "id": "dune-lynch-1984",
     "title": "Dune (Lynch, 1984)",
+    "format": "film",
     "ratedAt": "2024-02-29",
     "scores": {
       "van": 7,
@@ -702,6 +748,7 @@
   {
     "id": "1761445817724923973",
     "title": "AVATAR: THE LAST AIRBENDER (S1)",
+    "format": "series",
     "ratedAt": "2024-02-24",
     "scores": {
       "van": 5,
@@ -717,6 +764,7 @@
   {
     "id": "1758966455616282821",
     "title": "MADAME WEB",
+    "format": "film",
     "ratedAt": "2024-02-17",
     "scores": {
       "van": 2,
@@ -732,6 +780,7 @@
   {
     "id": "1748014630650171727",
     "title": "ECHO",
+    "format": "series",
     "ratedAt": "2024-01-18",
     "scores": {
       "van": 6,
@@ -747,6 +796,7 @@
   {
     "id": "1742941988125593965",
     "title": "WHAT IF…? (Season 2)",
+    "format": "series",
     "ratedAt": "2024-01-04",
     "scores": {
       "van": 7,
@@ -762,6 +812,7 @@
   {
     "id": "1739727899719065924",
     "title": "AQUAMAN AND THE LOST KINGDOM",
+    "format": "film",
     "ratedAt": "2023-12-26",
     "scores": {
       "van": 2,
@@ -777,6 +828,7 @@
   {
     "id": "1733532888568606929",
     "title": "GODZILLA MINUS ONE",
+    "format": "film",
     "ratedAt": "2023-12-09",
     "scores": {
       "van": 9,
@@ -792,6 +844,7 @@
   {
     "id": "1733264811163603165",
     "title": "BLUE EYE SAMURAI",
+    "format": "series",
     "ratedAt": "2023-12-08",
     "scores": {
       "van": 10,
@@ -807,6 +860,7 @@
   {
     "id": "1732818799143932124",
     "title": "INVINCIBLE (S2) Halfway Meter",
+    "format": "series",
     "ratedAt": "2023-12-07",
     "scores": {
       "van": 9,
@@ -822,6 +876,7 @@
   {
     "id": "1724135303521210528",
     "title": "THE MARVELS",
+    "format": "film",
     "ratedAt": "2023-11-13",
     "scores": {
       "van": 7,
@@ -837,6 +892,7 @@
   {
     "id": "1723063949036302619",
     "title": "LOKI (Entire Series)",
+    "format": "series",
     "ratedAt": "2023-11-10",
     "scores": {
       "van": 10,
@@ -852,6 +908,7 @@
   {
     "id": "1723063820598292854",
     "title": "LOKI (Season 2)",
+    "format": "series",
     "ratedAt": "2023-11-10",
     "scores": {
       "van": 9,
@@ -867,6 +924,7 @@
   {
     "id": "1709571928170901571",
     "title": "AHSOKA",
+    "format": "series",
     "ratedAt": "2023-10-04",
     "scores": {
       "van": 7,
@@ -882,6 +940,7 @@
   {
     "id": "1688933181502738432",
     "title": "TEENAGE MUTANT NINJA TURTLES: MUTANT MAYHEM",
+    "format": "film",
     "ratedAt": "2023-08-08",
     "scores": {
       "van": 9,
@@ -897,6 +956,7 @@
   {
     "id": "1684951605714567168",
     "title": "SECRET INVASION",
+    "format": "series",
     "ratedAt": "2023-07-28",
     "scores": {
       "van": 5,
@@ -912,6 +972,7 @@
   {
     "id": "1679490041717100544",
     "title": "MISSION: IMPOSSIBLE - DEAD RECKONING PART ONE",
+    "format": "film",
     "ratedAt": "2023-07-13",
     "scores": {
       "van": 7,
@@ -927,6 +988,7 @@
   {
     "id": "1670186239973109760",
     "title": "THE FLASH",
+    "format": "film",
     "ratedAt": "2023-06-17",
     "scores": {
       "van": 7,
@@ -942,6 +1004,7 @@
   {
     "id": "1666598176889946112",
     "title": "MILLION DOLLAR BABY",
+    "format": "film",
     "ratedAt": "2023-06-07",
     "scores": {
       "van": 1,
@@ -957,6 +1020,7 @@
   {
     "id": "1665503899732639750",
     "title": "SPIDER-MAN: ACROSS THE SPIDER-VERSE",
+    "format": "film",
     "ratedAt": "2023-06-04",
     "scores": {
       "van": 9,
@@ -972,6 +1036,7 @@
   {
     "id": "1654707591073636354",
     "title": "GUARDIANS OF THE GALAXY VOL. 3",
+    "format": "film",
     "ratedAt": "2023-05-05",
     "scores": {
       "van": 11,
@@ -987,6 +1052,7 @@
   {
     "id": "1649502283871277056",
     "title": "THE MANDALORIAN (Season 3)",
+    "format": "series",
     "ratedAt": "2023-04-21",
     "scores": {
       "van": 7,
@@ -1002,6 +1068,7 @@
   {
     "id": "1644358104358739969",
     "title": "THE SUPER MARIO BROS. MOVIE",
+    "format": "film",
     "ratedAt": "2023-04-07",
     "scores": {
       "van": 9,
@@ -1017,6 +1084,7 @@
   {
     "id": "1641464786503303171",
     "title": "JOHN WICK: CHAPTER 4",
+    "format": "film",
     "ratedAt": "2023-03-30",
     "scores": {
       "van": 11,
@@ -1032,6 +1100,7 @@
   {
     "id": "1638924872725282816",
     "title": "SHAZAM! FURY OF THE GODS",
+    "format": "film",
     "ratedAt": "2023-03-23",
     "scores": {
       "van": 5,
@@ -1047,6 +1116,7 @@
   {
     "id": "1626686579220664329",
     "title": "ANT-MAN AND THE WASP: QUANTUMANIA",
+    "format": "film",
     "ratedAt": "2023-02-17",
     "scores": {
       "van": 7,
@@ -1062,6 +1132,7 @@
   {
     "id": "1611042473551200260",
     "title": "AVATAR: THE WAY OF WATER",
+    "format": "film",
     "ratedAt": "2023-01-05",
     "scores": {
       "van": 9,
@@ -1077,6 +1148,7 @@
   {
     "id": "1591559239360983040",
     "title": "BLACK PANTHER: WAKANDA FOREVER",
+    "format": "film",
     "ratedAt": "2022-11-12",
     "scores": {
       "van": 10,
@@ -1092,6 +1164,7 @@
   {
     "id": "1590361299418222592",
     "title": "TALES OF THE JEDI",
+    "format": "series",
     "ratedAt": "2022-11-09",
     "scores": {
       "van": 9,
@@ -1107,6 +1180,7 @@
   {
     "id": "1584946519073263616",
     "title": "BLACK ADAM",
+    "format": "film",
     "ratedAt": "2022-10-25",
     "scores": {
       "van": 6,
@@ -1122,6 +1196,7 @@
   {
     "id": "1570479466769711106",
     "title": "Star Wars: Episode III - Revenge of the Sith",
+    "format": "film",
     "ratedAt": "2022-09-15",
     "scores": {
       "van": 11,
@@ -1137,6 +1212,7 @@
   {
     "id": "1570472448377634816",
     "title": "Rogue One: A Star Wars Story",
+    "format": "film",
     "ratedAt": "2022-09-15",
     "scores": {
       "van": 10,
@@ -1152,6 +1228,7 @@
   {
     "id": "1547607088985083910",
     "title": "Ms. Marvel (Season 1)",
+    "format": "series",
     "ratedAt": "2022-07-14",
     "scores": {
       "van": 6,
@@ -1167,6 +1244,7 @@
   {
     "id": "1546580968030584835",
     "title": "The Boys (Season 3)",
+    "format": "series",
     "ratedAt": "2022-07-11",
     "scores": {
       "van": 12,
@@ -1182,6 +1260,7 @@
   {
     "id": "1545459007674286080",
     "title": "Thor: Love and Thunder",
+    "format": "film",
     "ratedAt": "2022-07-08",
     "scores": {
       "van": 7,
@@ -1197,6 +1276,7 @@
   {
     "id": "1539805521049419778",
     "title": "Obi-Wan Kenobi (Season 1?)",
+    "format": "series",
     "ratedAt": "2022-06-22",
     "scores": {
       "van": 8,
@@ -1212,6 +1292,7 @@
   {
     "id": "1522644266153091073",
     "title": "Doctor Strange in the Multiverse of Madness",
+    "format": "film",
     "ratedAt": "2022-05-06",
     "scores": {
       "van": 7,
@@ -1227,6 +1308,7 @@
   {
     "id": "1522643322145329156",
     "title": "Moon Knight",
+    "format": "series",
     "ratedAt": "2022-05-06",
     "scores": {
       "van": 8,
@@ -1247,6 +1329,7 @@
   {
     "id": "1500186673031880707",
     "title": "The Batman (2022)",
+    "format": "film",
     "ratedAt": "2022-03-05",
     "scores": {
       "van": 10,
@@ -1262,6 +1345,7 @@
   {
     "id": "1491779015153430529",
     "title": "Book of Boba Fett (Season 1)",
+    "format": "series",
     "ratedAt": "2022-02-10",
     "scores": {
       "van": 8,
@@ -1277,6 +1361,7 @@
   {
     "id": "1478417301816885264",
     "title": "The Matrix: Resurrections",
+    "format": "film",
     "ratedAt": "2022-01-04",
     "scores": {
       "van": 2,
@@ -1297,6 +1382,7 @@
   {
     "id": "1472276231408214030",
     "title": "Spider-Man: No Way Home",
+    "format": "film",
     "ratedAt": "2021-12-18",
     "scores": {
       "van": 9,

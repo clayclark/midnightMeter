@@ -7,9 +7,12 @@ export interface GuestScore {
   score: number
 }
 
+export type RatingFormat = 'film' | 'series'
+
 export interface Rating {
   id: string
   title: string
+  format: RatingFormat
   ratedAt: string
   scores: CoreScores
   guests: GuestScore[]
@@ -41,7 +44,8 @@ export interface HostStats {
   low: { rating: Rating; score: number }
   perfect: number
   harsh: number
-  distribution: number[]
+  /** One entry per whole score, from the lowest anyone has given up to 12. */
+  distribution: { score: number; count: number }[]
   peak: number
 }
 
@@ -68,4 +72,4 @@ export interface ArchiveModel {
 }
 
 export type SortMode = 'newest' | 'oldest' | 'highest' | 'lowest' | 'debated'
-export type FormatFilter = 'all' | 'film' | 'series'
+export type FormatFilter = 'all' | RatingFormat

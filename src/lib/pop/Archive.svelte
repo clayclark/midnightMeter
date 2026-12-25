@@ -7,8 +7,8 @@
   import ShareRating from '$lib/components/ShareRating.svelte'
   import SearchIcon from '$lib/components/SearchIcon.svelte'
   import {
-    episodeSourceHref, formatDate, getAverage, getDelta, getFormat, getRank, getSpread,
-    HOSTS, MULLIGAN_BY_ID, mulliganSourceHref, ORIGINAL_RATINGS,
+    episodeSourceHref, formatDate, getAverage, getDelta, getRank, getSpread,
+    HOSTS, MULLIGAN_BY_ID, mulliganSourceHref, sharedRanks,
   } from '$lib/data'
   import { archiveModel, mulligansEnabled } from '$lib/mulligans'
   import { prefersReducedMotion, stuck } from '$lib/motion'
@@ -19,7 +19,7 @@
   let query = ''
   let format: FormatFilter = 'all'
   let sort: SortMode = 'newest'
-  let openId: string | null = initialOpenId ?? ORIGINAL_RATINGS[0]?.id ?? null
+  let openId: string | null = initialOpenId
   let searchInput: HTMLInputElement
 
   const sorts: { value: SortMode; label: string }[] = [
@@ -46,7 +46,7 @@
 
   $: normalizedQuery = normalizeSearch(query)
   $: results = $archiveModel.ratings
-    .filter((rating) => format === 'all' || getFormat(rating.title) === format)
+    .filter((rating) => format === 'all' || rating.format === format)
     .filter((rating) => !normalizedQuery || matchesSearch(rating.title, normalizedQuery))
     .toSorted((a, b) => {
       if (sort === 'highest') return getAverage(b) - getAverage(a)
@@ -55,6 +55,12 @@
       if (sort === 'oldest') return a.ratedAt.localeCompare(b.ratedAt)
       return b.ratedAt.localeCompare(a.ratedAt)
     })
+
+  /* Sorted by a score, the number beside a title reads as its rank, so ties
+     share it. Sorted by date it is only a position in the list. */
+  $: positions = sort === 'highest' || sort === 'lowest' ? sharedRanks(results.map(getAverage))
+    : sort === 'debated' ? sharedRanks(results.map(getSpread))
+    : results.map((_, index) => index + 1)
 
   let controlsEl: HTMLElement
 
@@ -249,7 +255,7 @@
         out:fade={{ duration: 120 }}
       >
         <button class="row__summary" type="button" aria-expanded={open} on:click={(event) => toggle(rating, event)}>
-          <span class="rank">{String(index + 1).padStart(2, '0')}</span>
+          <span class="rank">{String(positions[index]).padStart(2, '0')}</span>
           <span class="name">
             <strong>{rating.title}</strong>
             {#if mulligan}<span class="mulligan-badge">Mulligan {$mulligansEnabled ? 'applied' : 'available'}</span>{/if}
@@ -737,6 +743,7 @@
 
   /* --- detail: one broadcast rail per scorer --- */
   .meters {
+    container: meters / inline-size;
     display: grid;
     gap: clamp(0.35rem, 0.9vw, 0.6rem);
     margin: 0 0.6rem 0.6rem;
@@ -904,18 +911,19 @@
 
     .row__summary {
       grid-template-columns: 2.4rem minmax(0, 1fr) 3.6rem 2.4rem;
-      row-gap: 0.55rem;
-      padding-block: 0.85rem;
+      row-gap: 0.4rem;
+      padding-block: 0.6rem;
     }
 
     .rail {
-      grid-column: 1 / -1;
+      grid-area: 2 / 1 / auto / -1;
       border-top: 2px solid rgb(255 255 255 / 0.1);
-      padding-top: 0.5rem;
+      padding-top: 0.4rem;
     }
 
     .avg { border: 0; }
-    .chev { align-self: center; }
+    /* beside the average; left to auto-place, it took a whole line to itself */
+    .chev { grid-area: 1 / 4; }
 
     .meters { margin-inline: 0.35rem; }
 
@@ -926,5 +934,21 @@
     }
 
     .meter-row__note { text-align: left; }
+  }
+
+  /* Matches the width where Meter moves its nameplate above the rail: the note
+     shares that line instead of adding one of its own. */
+  @container meters (max-width: 446px) {
+    .meter-row { position: relative; padding-block: 0.35rem; }
+
+    .meter-row__note {
+      position: absolute;
+      top: 0.35rem;
+      right: 0.6rem;
+      display: grid;
+      align-items: center;
+      height: 2rem;
+      text-align: right;
+    }
   }
 </style>

@@ -313,12 +313,18 @@
 
   /* Phones: the plate can't sit beside the rail without crushing it, so it
      steps above and the rail takes the full width. */
-  /* Phones: the plate can't sit beside the rail without crushing it, so it
-     steps above and the rail takes the full width. */
   @container (max-width: 430px) {
     .meter__body--plated {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.4rem 0;
+      gap: 0.1rem 0;
+    }
+
+    .identity--portrait {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 0.5rem;
+      height: 2rem;
+      padding-block: 0;
     }
 
     .plate {
@@ -327,7 +333,11 @@
       padding-right: 1.7em;
     }
 
-    .identity__portrait { margin-left: 0.45rem; }
+    .identity__portrait {
+      width: 1.75rem;
+      height: 1.75rem;
+      margin-left: 0.15rem;
+    }
   }
 
   /* On a narrow rail the numerals collide — the nodes still carry the reading. */
