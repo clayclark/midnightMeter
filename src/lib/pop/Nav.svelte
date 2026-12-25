@@ -4,8 +4,9 @@
 
 <header class="nav" class:open>
   <nav aria-label="Main">
-    <a href="#ratings" on:click={() => (open = false)}>Ratings</a>
-    <a href="#scale" on:click={() => (open = false)}>The Scale</a>
+    <a href="/#ratings" on:click={() => (open = false)}>Ratings</a>
+    <a href="/mulligans" on:click={() => (open = false)}>Mulligans</a>
+    <a href="/#scale" on:click={() => (open = false)}>The Scale</a>
   </nav>
 
   <button class="burger" type="button" aria-expanded={open} aria-label="Toggle menu" on:click={() => (open = !open)}>

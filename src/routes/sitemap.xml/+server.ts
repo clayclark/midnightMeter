@@ -1,5 +1,6 @@
 import type { RequestHandler } from './$types'
 import { MULLIGAN_BY_ID, ORIGINAL_RATINGS } from '$lib/data'
+import { MULLIGAN_YEARS } from '$lib/mulligan-years'
 import { ratingSlug } from '$lib/share'
 
 export const GET: RequestHandler = ({ url }) => {
@@ -11,7 +12,8 @@ export const GET: RequestHandler = ({ url }) => {
     }
   })
   const newest = ratings.map((r) => r.lastmod).toSorted().at(-1)
-  const urls = [{ path: '/', lastmod: newest }, ...ratings]
+  const mulliganYears = MULLIGAN_YEARS.map(({ year, updatedAt }) => ({ path: `/mulligans/${year}`, lastmod: updatedAt }))
+  const urls = [{ path: '/', lastmod: newest }, ...mulliganYears, ...ratings]
   const body = urls
     .map(({ path, lastmod }) => `  <url><loc>${url.origin}${path}</loc><lastmod>${lastmod}</lastmod></url>`)
     .join('\n')

@@ -4,7 +4,7 @@ import type { Font } from 'opentype.js'
 
 export type AvatarData = Partial<Record<HostKey, string>>
 
-const COLORS: Record<HostKey, string> = {
+export const COLORS: Record<HostKey, string> = {
   van: '#22c7e8',
   charles: '#ff4da6',
   jomi: '#46b93f',
@@ -25,7 +25,7 @@ const xml = (value: string | number) => String(value)
 type TitleLayout = { lines: string[]; size: number }
 
 /** Wrap against the actual bundled display font, not a character-count guess. */
-function titleLayout(
+export function titleLayout(
   title: string,
   {
     font, sizes, maxWidth, maxLines,
@@ -66,7 +66,7 @@ function titleLayout(
   return { lines, size }
 }
 
-function displayText(
+export function displayText(
   text: string | number,
   {
     x, y, size, fill, anchor = 'start', stroke, strokeWidth, opacity,
@@ -135,7 +135,7 @@ function extruded(
 
 /* Right-aligned so it sits opposite the rating title, skewed the same -4° as
    the masthead on the site. */
-const logotype = (font?: Font) => `<g transform="translate(1152 80) skewY(-4)"
+export const logotype = (font?: Font) => `<g transform="translate(1152 80) skewY(-4)"
     font-family="Anton, sans-serif" letter-spacing="1">
   ${extruded('THE', { y: 0, size: 34, fill: '#fff3d6', depth: 5, anchor: 'end', font })}
   ${extruded('MIDNIGHT', { y: 52, size: 64, fill: '#fff3d6', depth: 5, anchor: 'end', font })}
