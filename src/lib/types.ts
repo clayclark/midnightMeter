@@ -69,6 +69,15 @@ export interface ArchiveSummary {
   mostDebated: Rating
 }
 
+/** What the visitor has done to the homepage list, saved across navigation. */
+export interface ArchiveView {
+  query: string
+  format: FormatFilter
+  sort: SortMode
+  openId: string | null
+  scrollY: number
+}
+
 export interface ArchiveModel {
   ratings: Rating[]
   hostStats: HostStats[]

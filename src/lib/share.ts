@@ -17,6 +17,7 @@ const ratingBySlug = new Map(ORIGINAL_RATINGS.map((rating) => [slugify(rating.ti
 const adjustedById = new Map(MULLIGAN_MODEL.ratings.map((rating) => [rating.id, rating]))
 
 export const ratingSlug = (rating: Rating): string => slugify(rating.title)
+export const ratingPath = (rating: Rating): string => `/ratings/${ratingSlug(rating)}`
 export const getRatingBySlug = (slug: string): Rating | null => ratingBySlug.get(slug) ?? null
 export const hasMulligan = (rating: Rating): boolean => MULLIGAN_BY_ID.has(rating.id)
 

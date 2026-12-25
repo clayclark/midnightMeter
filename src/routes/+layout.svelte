@@ -11,6 +11,14 @@
   import '@fontsource/inter/latin-700.css'
   import '@fontsource/inter/latin-800.css'
   import '../app.css'
+  import { afterNavigate, onNavigate } from '$app/navigation'
+
+  /* Smooth scrolling is for links within a page. Between pages it would glide
+     the new page into place from wherever the last one was scrolled to. */
+  onNavigate(({ from, to }) => {
+    if (from?.url.pathname !== to?.url.pathname) document.documentElement.style.scrollBehavior = 'auto'
+  })
+  afterNavigate(() => { document.documentElement.style.scrollBehavior = '' })
 </script>
 
 <slot />
