@@ -18,6 +18,16 @@ export interface Rating {
   note: string | null
 }
 
+/** The podcast episode where a rating was given, kept apart from the ratings so
+    the X importer can rebuild its file without losing them. */
+export interface EpisodeLink {
+  ratingId: string
+  episodeTitle: string
+  url: string
+  /** Where the scoring starts, as h:mm:ss; null when the exact spot is unconfirmed. */
+  timestamp: string | null
+}
+
 export interface ScoreChange {
   from: number | null
   to: number | null
